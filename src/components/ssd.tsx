@@ -2,12 +2,10 @@
 
 import React, { useState } from "react";
 import Download from "@/components/download";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -18,11 +16,10 @@ export default function SSDConfig() {
   for (let i = 1; i <= 100; i++) {
     modulesAmount.push(i);
   }
-  const [selectedModulesAmount, setSelectedModulesAmount] = React.useState(6);
+  const [selectedModulesAmount, setSelectedModulesAmount] = useState(6);
 
   const modulesCapacity = [16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192];
-  const [selectedModulesCapacity, setSelectedModulesCapacity] =
-    React.useState(3);
+  const [selectedModulesCapacity, setSelectedModulesCapacity] = useState(3);
 
   const overallCapacity =
     modulesAmount[selectedModulesAmount] *
@@ -32,13 +29,13 @@ export default function SSDConfig() {
   for (let i = 0; i <= 20000; i += 50) {
     readSpeed.push(i);
   }
-  const [selectedreadSpeed, setselectedreadSpeed] = React.useState(217);
+  const [selectedreadSpeed, setselectedreadSpeed] = useState(217);
 
   const writeSpeed = [];
   for (let i = 0; i <= 20000; i += 50) {
     writeSpeed.push(i);
   }
-  const [selectedwriteSpeed, setselectedwriteSpeed] = React.useState(123);
+  const [selectedwriteSpeed, setselectedwriteSpeed] = useState(123);
 
   return (
     <div>
@@ -62,6 +59,7 @@ export default function SSDConfig() {
               </p>
               <div className="space-y-10 sm:text-lg md:space-y-20 md:text-2xl lg:text-3xl">
                 <Slider
+                  aria-label="Number of SSDs"
                   max={modulesAmount.length - 1}
                   step={1}
                   value={[selectedModulesAmount]}
@@ -80,10 +78,11 @@ export default function SSDConfig() {
                 {Intl.NumberFormat().format(
                   modulesCapacity[selectedModulesCapacity],
                 )}{" "}
-                Gb
+                GB
               </p>
               <div className="space-y-10 sm:text-lg md:space-y-20 md:text-2xl lg:text-3xl">
                 <Slider
+                  aria-label="Capacity per SSD"
                   max={modulesCapacity.length - 1}
                   step={1}
                   value={[selectedModulesCapacity]}
@@ -100,10 +99,11 @@ export default function SSDConfig() {
             <div className="flex flex-1 flex-col gap-5 sm:text-lg md:text-2xl lg:gap-10 lg:text-3xl">
               <p className="md:text-lg lg:text-lg xl:text-xl 2xl:text-2xl">
                 Overall Capacity: {Intl.NumberFormat().format(overallCapacity)}{" "}
-                Gb
+                GB
               </p>
               <div className="space-y-10 sm:text-lg md:space-y-20 md:text-2xl lg:text-3xl">
                 <Slider
+                  aria-label="Overall SSD capacity"
                   max={
                     modulesAmount[modulesAmount.length - 1] *
                     modulesCapacity[modulesCapacity.length - 1]
@@ -132,11 +132,12 @@ export default function SSDConfig() {
           <CardContent className="flex flex-col gap-10 pb-10 font-medium md:flex-row">
             <div className="flex flex-1 flex-col gap-5 sm:text-lg md:text-2xl lg:gap-10 lg:text-3xl">
               <p className="md:text-lg lg:text-lg xl:text-xl 2xl:text-2xl">
-                read speed:{" "}
+                Read Speed:{" "}
                 {Intl.NumberFormat().format(readSpeed[selectedreadSpeed])} MB/s
               </p>
               <div className="space-y-10 sm:text-lg md:space-y-20 md:text-2xl lg:text-3xl">
                 <Slider
+                  aria-label="Sequential read speed"
                   max={readSpeed.length - 1}
                   step={1}
                   value={[selectedreadSpeed]}
@@ -152,12 +153,13 @@ export default function SSDConfig() {
             </div>
             <div className="flex flex-1 flex-col gap-5 sm:text-lg md:text-2xl lg:gap-10 lg:text-3xl">
               <p className="md:text-lg lg:text-lg xl:text-xl 2xl:text-2xl">
-                write speed:{" "}
+                Write Speed:{" "}
                 {Intl.NumberFormat().format(writeSpeed[selectedwriteSpeed])}{" "}
                 MB/s
               </p>
               <div className="space-y-10 sm:text-lg md:space-y-20 md:text-2xl lg:text-3xl">
                 <Slider
+                  aria-label="Sequential write speed"
                   max={writeSpeed.length - 1}
                   step={1}
                   value={[selectedwriteSpeed]}

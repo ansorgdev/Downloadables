@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { MemoryStick } from "lucide-react";
 import RAMConfig from "@/components/ram";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "RAM",
+  description: "Configure and download custom DDR RAM modules and capacity.",
+};
+
+export default function RAMPage() {
   return (
     <main className="relative overflow-hidden bg-background 3xl:px-[10rem] 4xl:px-[20rem]">
       <div className="relative z-10 flex h-svh flex-col justify-between p-5 sm:p-10 md:pt-20 xl:p-20">

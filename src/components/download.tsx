@@ -1,4 +1,6 @@
-import { useState } from "react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -14,6 +16,16 @@ export default function Download() {
   const [disabled, setDisabled] = useState(false);
   const [progressValue, setProgressValue] = useState(0);
 
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
   const handleDownload = () => {
     setButtonText(`Building ${component}`);
     setDisabled(true);
@@ -22,13 +34,13 @@ export default function Download() {
     const steps = buildTime / interval;
     let progress = 0;
 
-    const progressInterval = setInterval(() => {
+    intervalRef.current = setInterval(() => {
       progress += 100 / steps;
-      setProgressValue(progress);
+      setProgressValue(Math.min(progress, 100));
     }, interval);
 
-    setTimeout(() => {
-      clearInterval(progressInterval);
+    timeoutRef.current = setTimeout(() => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
       setButtonText("Download");
       setDisabled(false);
       toast("Download Started", {
@@ -54,7 +66,7 @@ export default function Download() {
       >
         {buttonText}
       </Button>
-      <Progress value={progressValue} max={100} />
+      <Progress value={progressValue} max={100} aria-label="Download progress" />
     </div>
   );
 }

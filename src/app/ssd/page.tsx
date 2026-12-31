@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { HardDrive } from "lucide-react";
 import SSDConfig from "@/components/ssd";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "SSD",
+  description: "Configure and download custom SSD storage capacity and read/write speeds.",
+};
+
+export default function SSDPage() {
   return (
     <main className="relative overflow-hidden bg-background 3xl:px-[10rem] 4xl:px-[20rem]">
       <div className="relative z-10 flex h-svh flex-col justify-between p-5 sm:p-10 md:pt-20 xl:p-20">

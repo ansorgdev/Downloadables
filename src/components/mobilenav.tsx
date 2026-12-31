@@ -16,7 +16,7 @@ export default function MobileNav() {
   return (
     <div className="fixed bottom-0 z-20 flex h-14 w-full items-center justify-center border-t bg-background/50 backdrop-blur-sm md:hidden">
       <Drawer>
-        <DrawerTrigger>
+        <DrawerTrigger aria-label="Open navigation menu">
           <Menu className="size-12" />
         </DrawerTrigger>
         <DrawerContent className="border-b-0 bg-background/50 backdrop-blur-sm">

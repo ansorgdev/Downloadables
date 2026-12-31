@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { Cpu } from "lucide-react";
 import CPUConfig from "@/components/cpu";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "CPU",
+  description: "Configure and download a custom CPU with more cores and higher clock rates.",
+};
+
+export default function CPUPage() {
   return (
     <main className="relative overflow-hidden bg-background 3xl:px-[10rem] 4xl:px-[20rem]">
       <div className="relative z-10 flex h-svh flex-col justify-between p-5 sm:p-10 md:pt-20 xl:p-20">

@@ -1,12 +1,10 @@
-"use client";
-
 import Link from "next/link";
 import { ModeToggle } from "@/components/modetoggle";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function Navbar() {
   return (
-    <div className="fixed top-0 z-20 hidden h-20 w-full items-center justify-between border-b bg-background/50 px-5 backdrop-blur md:flex 3xl:px-[12rem] 4xl:px-[22rem]">
+    <header className="fixed top-0 z-20 hidden h-20 w-full items-center justify-between border-b bg-background/50 px-5 backdrop-blur md:flex 3xl:px-[12rem] 4xl:px-[22rem]">
       <div>
         <Link href="/" className={buttonVariants({ variant: "outline" })}>
           Downloadables
@@ -51,6 +49,6 @@ export default function Navbar() {
         </nav>
         <ModeToggle />
       </div>
-    </div>
+    </header>
   );
 }

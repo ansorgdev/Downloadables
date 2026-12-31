@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Download from "@/components/download";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -15,8 +13,9 @@ import { Slider } from "@/components/ui/slider";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 export default function RAMConfig() {
-  const [ddrGeneration, setddrGeneration] = React.useState("DDR2");
+  const [ddrGeneration, setddrGeneration] = useState("DDR2");
   const handleDDRGenerationChange = (newDDRGeneration: string) => {
+    if (!newDDRGeneration) return;
     setSelectedModuleAmount(1);
     setddrGeneration(newDDRGeneration);
   };
@@ -32,7 +31,7 @@ export default function RAMConfig() {
     [1, 2, 4, 8, 16, 32],
   ];
   const selectedModulesAmount = modulesAmount[ddrGenerationIndex];
-  let [selectedModuleAmount, setSelectedModuleAmount] = React.useState(1);
+  const [selectedModuleAmount, setSelectedModuleAmount] = useState(1);
 
   const modulesCapacity = [
     [64, 128, 256, 512],
@@ -42,7 +41,7 @@ export default function RAMConfig() {
     [4096, 8192, 16384, 32768],
   ];
   const selectedModulesCapacity = modulesCapacity[ddrGenerationIndex];
-  let [selectedModuleCapacity, setSelectedModuleCapacity] = React.useState(1);
+  const [selectedModuleCapacity, setSelectedModuleCapacity] = useState(1);
 
   const overallCapacity =
     selectedModulesAmount[selectedModuleAmount] *
@@ -138,6 +137,7 @@ export default function RAMConfig() {
               </p>
               <div className="space-y-10 sm:text-lg md:space-y-20 md:text-2xl lg:text-3xl">
                 <Slider
+                  aria-label="Number of memory modules"
                   max={modulesAmount[ddrGenerationIndex].length - 1}
                   step={1}
                   value={[selectedModuleAmount]}
@@ -153,11 +153,11 @@ export default function RAMConfig() {
             </div>
             <div className="flex flex-1 flex-col gap-5 sm:text-lg md:text-2xl lg:gap-10 lg:text-3xl">
               <p className="md:text-lg lg:text-lg xl:text-xl 2xl:text-2xl">
-                per Module: {""}
-                {selectedModulesCapacity[selectedModuleCapacity]} Mb
+                Per Module: {selectedModulesCapacity[selectedModuleCapacity]} MB
               </p>
               <div className="space-y-10 sm:text-lg md:space-y-20 md:text-2xl lg:text-3xl">
                 <Slider
+                  aria-label="Capacity per memory module"
                   max={modulesCapacity[ddrGenerationIndex].length - 1}
                   step={1}
                   value={[selectedModuleCapacity]}
@@ -173,10 +173,11 @@ export default function RAMConfig() {
             </div>
             <div className="flex flex-1 flex-col gap-5 sm:text-lg md:text-2xl lg:gap-10 lg:text-3xl">
               <p className="md:text-lg lg:text-lg xl:text-xl 2xl:text-2xl">
-                Capacity: {overallCapacity} Mb
+                Capacity: {overallCapacity} MB
               </p>
               <div className="space-y-10 md:space-y-20">
                 <Slider
+                  aria-label="Total memory capacity"
                   value={[overallCapacity]}
                   min={selectedModulesAmount[0] * selectedModulesCapacity[0]}
                   max={

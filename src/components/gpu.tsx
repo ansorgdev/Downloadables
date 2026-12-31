@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Download from "@/components/download";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -48,6 +46,7 @@ export default function GPUConfig() {
               </p>
               <div className="space-y-10 sm:text-lg md:space-y-20 md:text-2xl lg:text-3xl">
                 <Slider
+                  aria-label="GPU cores"
                   value={[cores]}
                   min={1}
                   max={32768}
@@ -66,6 +65,7 @@ export default function GPUConfig() {
               </p>
               <div className="space-y-10 sm:text-lg md:space-y-20 md:text-2xl lg:text-3xl">
                 <Slider
+                  aria-label="GPU base clock speed"
                   value={[baseclockspeed]}
                   min={0.1}
                   max={3.5}
@@ -86,6 +86,7 @@ export default function GPUConfig() {
               </p>
               <div className="space-y-10 sm:text-lg md:space-y-20 md:text-2xl lg:text-3xl">
                 <Slider
+                  aria-label="GPU boost clock speed"
                   value={[boostclockspeed]}
                   min={0.1}
                   max={5}

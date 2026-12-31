@@ -10,7 +10,10 @@ import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://downloadables.ansorg.dev/"),
-  title: "Downloadables",
+  title: {
+    default: "Downloadables",
+    template: "%s | Downloadables",
+  },
   description: "Just Download It!",
 };
 
@@ -20,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={GeistSans.className}>
+    <html lang="en" className={GeistSans.className} suppressHydrationWarning>
       <head />
       <body>
         <ThemeProvider
