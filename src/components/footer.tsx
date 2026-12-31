@@ -29,7 +29,7 @@ export default function Footer() {
             Socials
           </p>
           <Link
-            href="https://github.com/DerXamtes"
+            href="https://github.com/ansorgdev"
             target="_blank"
             rel="noopener noreferrer"
             className="w-fit"
