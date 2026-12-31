@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MdErrorOutline } from "react-icons/md";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
@@ -19,7 +19,7 @@ export default function NotFound() {
         </div>
         <div className="flex flex-row items-center justify-between lg:items-end">
           <div className="flex flex-col gap-3 pb-14 text-base sm:text-lg md:pb-0 md:text-xl lg:gap-10 lg:text-2xl 2xl:text-3xl">
-            <p> Uh-oh! you&apos;ve ventured in to uncharted terretory.</p>
+            <p> Uh-oh! you&apos;ve ventured into uncharted territory.</p>
             <p> That&apos;s alright, everyone makes mistakes.</p>
             <div className="flex flex-row gap-2.5">
               <p> To get back to the home page click</p>

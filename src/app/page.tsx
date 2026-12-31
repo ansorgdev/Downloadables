@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Download, Cpu, MemoryStick, HardDrive } from "lucide-react";
 import { BsGpuCard } from "react-icons/bs";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   return (
@@ -40,7 +40,7 @@ export default function Home() {
           <Cpu className="size-72 sm:size-96 md:size-[30rem]" />
           <Button asChild className="size-fit">
             <Link href="/cpu">
-              <span className="d:text-xl p-1 sm:text-lg lg:text-2xl 2xl:text-3xl">
+              <span className="p-1 sm:text-lg md:text-xl lg:text-2xl 2xl:text-3xl">
                 Upgrade your CPU!
               </span>
             </Link>
@@ -78,7 +78,7 @@ export default function Home() {
             GPU
           </h2>
           <p className="text-xl font-medium sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
-            G<span className="text-muted-foreground">raphical</span> P
+            G<span className="text-muted-foreground">raphics</span> P
             <span className="text-muted-foreground">rocessing</span> U
             <span className="text-muted-foreground">nit</span>
           </p>
@@ -102,7 +102,7 @@ export default function Home() {
           <BsGpuCard className="size-72 sm:size-96 md:size-[30rem]" />
           <Button asChild className="size-fit">
             <Link href="/gpu">
-              <span className="d:text-xl p-1 sm:text-lg lg:text-2xl 2xl:text-3xl">
+              <span className="p-1 sm:text-lg md:text-xl lg:text-2xl 2xl:text-3xl">
                 Upgrade your GPU!
               </span>
             </Link>
@@ -114,7 +114,7 @@ export default function Home() {
           <MemoryStick className="size-72 sm:size-96 md:size-[30rem]" />
           <Button asChild className="size-fit">
             <Link href="/ram">
-              <span className="d:text-xl p-1 sm:text-lg lg:text-2xl 2xl:text-3xl">
+              <span className="p-1 sm:text-lg md:text-xl lg:text-2xl 2xl:text-3xl">
                 Upgrade your RAM!
               </span>
             </Link>
@@ -126,7 +126,7 @@ export default function Home() {
           </h2>
           <p className="text-xl font-medium sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
             R<span className="text-muted-foreground">andom</span> A
-            <span className="text-muted-foreground">cces</span> M
+            <span className="text-muted-foreground">ccess</span> M
             <span className="text-muted-foreground">emory</span>
           </p>
           <br />
@@ -179,7 +179,7 @@ export default function Home() {
           <HardDrive className="size-72 sm:size-96 md:size-[30rem]" />
           <Button asChild className="size-fit">
             <Link href="/ssd">
-              <span className="d:text-xl p-1 sm:text-lg lg:text-2xl 2xl:text-3xl">
+              <span className="p-1 sm:text-lg md:text-xl lg:text-2xl 2xl:text-3xl">
                 Upgrade your SSD!
               </span>
             </Link>

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { Github, Info, Coffee } from "lucide-react";
-import { CiCoffeeCup } from "react-icons/ci";
+import { Github, Coffee } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -21,7 +20,7 @@ export default function Footer() {
             Navigation
           </p>
           <Link href="/cpu">CPU - Central Processing Unit</Link>
-          <Link href="/gpu">GPU - Graphical Processing Unit</Link>
+          <Link href="/gpu">GPU - Graphics Processing Unit</Link>
           <Link href="/ram">RAM - Random Access Memory</Link>
           <Link href="/ssd">SSD - Solid State Drive</Link>
         </div>
@@ -33,6 +32,7 @@ export default function Footer() {
             <Link
               href="https://github.com/DerXamtes"
               target="_blank"
+              rel="noopener noreferrer"
               className="w-fit"
             >
               <span className="flex items-center gap-2">
@@ -48,6 +48,7 @@ export default function Footer() {
             <Link
               href="https://ko-fi.com/DerXamtes"
               target="_blank"
+              rel="noopener noreferrer"
               className="link"
             >
               <span className="flex items-center gap-2">

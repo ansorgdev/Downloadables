@@ -10,7 +10,7 @@ export default function Home() {
             GPU
           </h1>
           <p className="text-xl font-medium sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl 3xl:text-7xl 4xl:text-8xl">
-            G<span className="text-muted-foreground">raphical</span> P
+            G<span className="text-muted-foreground">raphics</span> P
             <span className="text-muted-foreground">rocessing</span> U
             <span className="text-muted-foreground">nit</span>
           </p>
