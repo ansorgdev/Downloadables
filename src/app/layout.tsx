@@ -17,11 +17,16 @@ export const metadata: Metadata = {
   description: "Just Download It!",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const FeedbackOverlay =
+    process.env.NODE_ENV === "development"
+      ? (await import("@/components/dev/FeedbackOverlay")).FeedbackOverlay
+      : null;
+
   return (
     <html lang="en" className={GeistSans.className} suppressHydrationWarning>
       <head />
@@ -37,6 +42,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <Toaster />
+          {FeedbackOverlay ? <FeedbackOverlay /> : null}
         </ThemeProvider>
       </body>
     </html>
