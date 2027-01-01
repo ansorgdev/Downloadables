@@ -41,7 +41,7 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "autoprefixer": "^10.0.1",
-    "circle-to-fix": "^0.1.0",
+    "circle-to-fix": "^0.1.1",
     "eslint": "^8",
     "eslint-config-next": "^15.5.31",
     "eslint-plugin-import": "^2.29.1",
